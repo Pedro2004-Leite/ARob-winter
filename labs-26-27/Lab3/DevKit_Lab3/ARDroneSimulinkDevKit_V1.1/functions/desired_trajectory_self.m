@@ -18,11 +18,11 @@ persistent pd_los dt_prev
 cfg = tt_config();
 tr = cfg.traj;
 
-pd      = [p0(1:2); 1];
+pd      = [p0(1:2); -1];
 dot_pd  = [0;0;0];
 ddot_pd = [0;0;0];
 psi_d   = tr.psi;
-type = tr.type;
+type = [tr.type, tr.yaw];
 if isempty(pd_los)
     pd_los  = p0(1:2);
     dt_prev = 0;
@@ -50,7 +50,7 @@ switch tr.type
         pd(1:2)      = c + R*[cos(a); sin(a)];
         dot_pd(1:2)  = R*w*[-sin(a); cos(a)];
         ddot_pd(1:2) = -R*w^2*[cos(a); sin(a)];
-        if tr.yaw == 1                         % look at the centre
+        if tr.yaw == 1 || tr.yaw == 2                        % look at the centre
             psi_d = wrap_pi(a + pi);
         end
 
