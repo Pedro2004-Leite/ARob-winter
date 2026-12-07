@@ -1,4 +1,4 @@
-function cfg = tt_config()
+function cfg = tt_config(Experiment)
 %TT_CONFIG  Experiment selection and all tuning parameters for Lab 3.
 %
 %   This is the only file you need to touch between runs / flights.
@@ -24,7 +24,7 @@ function cfg = tt_config()
 %   compatible with code generation (MATLAB Function blocks).
 %#codegen
 
-EXPERIMENT = 3;   % <-- select the experiment here (0 = hover, first flight)
+EXPERIMENT = Experiment;   % <-- select the experiment here (0 = hover, first flight)
 
 % ---------------------------------------------------------------------
 % Codes (do not change)

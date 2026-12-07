@@ -1,4 +1,4 @@
-function [pd, dot_pd, ddot_pd, psi_d, type] = desired_trajectory_self(dt, p0, states)
+function [pd, dot_pd, ddot_pd, psi_d, type] = desired_trajectory_self(dt, p0, states, Experiment)
 %#codegen
 % ------------------------------------------------------------------------
 % Trajectory planner (Q3.2, Q3.4, Q3.6, Q3.7). Selected in tt_config.m.
@@ -15,7 +15,7 @@ function [pd, dot_pd, ddot_pd, psi_d, type] = desired_trajectory_self(dt, p0, st
 
 persistent pd_los dt_prev
 
-cfg = tt_config();
+cfg = tt_config(Experiment);
 tr = cfg.traj;
 
 pd      = [p0(1:2); -1];
@@ -51,7 +51,14 @@ switch tr.type
         dot_pd(1:2)  = R*w*[-sin(a); cos(a)];
         ddot_pd(1:2) = -R*w^2*[cos(a); sin(a)];
         if tr.yaw == 1 || tr.yaw == 2                        % look at the centre
-            psi_d = wrap_pi(a + pi);
+            % direction from the drone's current position p to the centre c
+            %   psi_d = atan2(c_y - pd_y, c_x - pd_x)
+            d = c - pd(1:2);
+            if norm(d) > 0.05
+                psi_d = atan2(d(2), d(1));
+            else                    % drone (almost) at the centre: atan2 is
+                psi_d = wrap_pi(a + pi);   % undefined, use the reference point
+            end
         end
 
     case 3

@@ -1,4 +1,4 @@
-function [w_r, dot_psi_r, theta_r, phi_r, dot_xi] = tt_controller_self(states, pd, dot_pd, ddot_pd,psi_d,xi)
+function [w_r, dot_psi_r, theta_r, phi_r, dot_xi] = tt_controller_self(states, pd, dot_pd, ddot_pd,psi_d,xi,Experiment)
 %#codegen
 
 % ------------------------------------------------------------------------
@@ -23,7 +23,7 @@ function [w_r, dot_psi_r, theta_r, phi_r, dot_xi] = tt_controller_self(states, p
 % Gains and options: tt_config.m
 % ------------------------------------------------------------------------
 
-cfg = tt_config();
+cfg = tt_config(Experiment);
 c = cfg.ctrl;
 
 lambda = states(1:3,1); % Euler angles
