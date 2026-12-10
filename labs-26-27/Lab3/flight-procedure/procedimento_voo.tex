@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{portuguese.ldf}{\usepackage[portuguese]{babel}}{}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{enumitem,booktabs,amssymb,upquote}
+\setlist{nosep}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+{\LARGE\bfseries Lab 3 - Procedimento de voo}
+
+\section*{1. Preparar (uma vez)}
+\begin{itemize}[label=$\square$]
+  \item Ligar o portátil ao Wi-Fi do drone.
+  \item No MATLAB, abrir a pasta \texttt{wifiControl} e correr \texttt{setupTT}.
+  \item Antes de cada Run: \texttt{land}, \texttt{commands disabled}, emergência em \texttt{\_}.
+\end{itemize}
+
+\section*{2. Cada voo}
+\begin{enumerate}
+  \item Drone no chão, virado para a frente, com espaço livre.
+  \item Escrever o número no bloco \texttt{Experiment} (não é preciso gravar).
+  \item \textbf{Run}. Ver a bateria e se os valores mexem.
+  \item \texttt{take off}. Esperar 10 s.
+  \item \texttt{commands enabled}. Confirmar logo o scope \texttt{Type} (tabela em baixo).
+  \item No fim: \texttt{commands disabled}, depois \texttt{land}.
+  \item Drone no chão: \textbf{Stop}.
+  \item Gravar os dados já (mudar o número no nome):
+\begin{verbatim}
+save(['../data/Ex3_' datestr(now,'dd_mm_HHMM') '.mat'])
+\end{verbatim}
+\end{enumerate}
+
+\section*{3. Experiências}
+\begin{center}
+\begin{tabular}{clcll}
+\toprule
+\texttt{Experiment} & Movimento & \texttt{Type} & Tracking ligado & Espaço \\
+\midrule
+3 & círculo, virado para o centro & 2 e 1 & 70 s & círculo de 2 m à frente \\
+4 & igual, controlador melhorado   & 2 e 1 & 70 s & igual \\
+5 & line-of-sight                  & 3 e 0 & 45 s & 3 m à frente, 1 m à direita \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Já gravadas no repositório: 0 (hover), 1 (reta) e 2 (círculo).
+Se a 3 já estiver gravada noutro computador, não é preciso repetir.
+Deixar margem à volta do espaço indicado.
+
+\section*{4. Se correr mal}
+\begin{itemize}
+  \item \textbf{Desvio ligeiro:} \texttt{commands disabled}, depois \texttt{land}.
+  \item \textbf{Perigo:} \texttt{stop}. \textbf{Os motores desligam e o drone cai.}
+        A seguir, pôr logo em \texttt{land}, senão pode voltar a descolar.
+  \item \textbf{Type errado:} \texttt{commands disabled} e aterrar.
+  \item \textbf{Drone não responde:} Stop e Run; depois \texttt{setupTT}; depois reiniciar o drone.
+\end{itemize}
+
+\section*{5. Atenção}
+\begin{itemize}
+  \item Na experiência 3 o yaw roda a sério pela primeira vez: alguém com a mão no rato.
+  \item Se mudarem outra coisa no \texttt{tt\_config.m}: gravar o ficheiro e correr \texttt{setupTT}.
+  \item Ao fechar o modelo, responder \textbf{não} a guardar.
+\end{itemize}
+
+\end{document}

@@ -59,7 +59,7 @@ traj.los_dir    = 0;      % direction of the path [rad]
 traj.los_point  = [0; 1]; % a point of the path [m]
 traj.los_rel    = 1;      % 1: los_point is relative to the position where
                           %    tracking was enabled, 0: absolute
-traj.los_length = Inf;    % [m] along-track length, then stop (Inf = never)
+traj.los_length = 3.0;    % [m] along-track length, then stop (Inf = never)
 
 % ======================= controller =================================
 % LQR on the error system  x~ = [p~; v~],  x~' = A x~ + B u,  u = -K x~
