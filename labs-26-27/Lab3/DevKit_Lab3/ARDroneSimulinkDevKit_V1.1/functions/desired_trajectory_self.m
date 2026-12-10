@@ -51,8 +51,9 @@ switch tr.type
         dot_pd(1:2)  = R*w*[-sin(a); cos(a)];
         ddot_pd(1:2) = -R*w^2*[cos(a); sin(a)];
         if tr.yaw == 1 || tr.yaw == 2                        % look at the centre
-            % direction from the drone's current position p to the centre c
+            % direction from the desired position pd to the centre c
             %   psi_d = atan2(c_y - pd_y, c_x - pd_x)
+            % (since pd - c = R [cos(a); sin(a)], this equals a + pi)
             d = c - pd(1:2);
             if norm(d) > 0.05
                 psi_d = atan2(d(2), d(1));
