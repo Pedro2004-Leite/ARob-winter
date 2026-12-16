@@ -65,6 +65,27 @@ for i = 1:3
     save_fig(fig,out,names{i});
 end
 
+%% Fig 4 - yaw on the circle (yaw to the centre) and tilt commands (constant yaw)
+a = sim('circ_ctr_nodist_exp3'); k = a.t >= a.TEN;
+m = load([dat 'Ex2_24_11.mat']);
+i0 = find(m.on_off(:) > 0, 1); n = numel(F2.t); U = m.ref(i0:i0+n-1,:);   % [w_r dpsi_r theta_r phi_r]
+fig = figure('Visible','off'); fig.UserData = [17 6.5];
+ax = axes('Position',[0.08 0.19 0.38 0.76]); hold on
+ta = rel(a);
+plot(ta(k), rad2deg(unwrap(a.psid(k))),'Color',c3,'LineWidth',lw);
+plot(ta(k), rad2deg(unwrap(a.S(k,3))),'Color',c2,'LineWidth',lw);
+plot(F3.t, rad2deg(unwrap(F3.psi)),'Color',c1,'LineWidth',lw);
+xlim([0 70]); xlabel('Time since commands enabled (s)'); ylabel('Yaw angle (deg)'); style(ax)
+legend('Reference','Simulation','Flight','Location','northwest');
+ax = axes('Position',[0.57 0.19 0.40 0.76]); hold on
+plot(F2.t, U(:,4),'Color',c1,'LineWidth',lw);
+plot(F2.t, U(:,3),'Color',c2,'LineWidth',lw);
+xlim([0 70]); ylim([-0.15 0.15]); xlabel('Time since commands enabled (s)'); ylabel('Normalised command'); style(ax)
+legend('Roll','Pitch','Location','northeast');
+save_fig(fig,out,'fig4_yaw_commands');
+ey = angle(exp(1i*(F3.psi - F3.psid)));
+fprintf('yaw rms %.2f max %.2f deg | max roll %.3f pitch %.3f\n', rad2deg(sqrt(mean(ey.^2))), rad2deg(max(abs(ey))), max(abs(U(:,4))), max(abs(U(:,3))));
+
 %% Fig 6 - line of sight: Delta and V sweeps (+ flight)
 d05 = sim('los_D0.5'); d1 = sim('los_D1'); d2 = sim('los_D2'); v2 = sim('los_V0.2'); v5 = sim('los_V0.5');
 xe = @(r) r.S(:,8) - (interp1(r.t,r.S(:,8),r.TEN) + 1);       % cross-track error (path at y0 + 1 m)

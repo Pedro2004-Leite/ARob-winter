@@ -34,10 +34,12 @@ The drone follows the circle well (Fig.~\ref{fig:circ_const}).
 After the first $20\,$s, the rms position error is $3.9\,$cm in simulation and $4.6\,$cm in flight.
 The error does not go to zero, even in simulation.
 The direction of motion keeps turning, so the disturbance (mostly drag) keeps turning too, and the estimate is always a bit late.
+The roll and pitch commands stay small (Fig.~\ref{fig:yaw_cmd}, right).
+The largest one is $0.074$, far from the limits of $0.72$ for roll and $0.49$ for pitch.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\linewidth]{figures/fig3a_circle_const_yaw.pdf}
+\includegraphics[width=0.7\linewidth]{figures/fig3a_circle_const_yaw.pdf}
 \caption[Circle with constant yaw]{Circle with constant yaw: path and position error.}
 \label{fig:circ_const}
 \end{figure}
@@ -50,6 +52,7 @@ Now the drone always looks at the centre, using the desired yaw angle in \eqref{
 \label{eq:circ_yaw}
 \end{equation}
 This way it always flies sideways, so the drag is almost constant \emph{as seen by the drone}.
+In flight, the drone follows this yaw reference well (Fig.~\ref{fig:yaw_cmd}, left), with an rms error of $1.2^\circ$ and at most $4.2^\circ$.
 
 In simulation, the rms error only drops from $3.9$ to $3.6\,$cm (Fig.~\ref{fig:circ_inertial}), so changing the yaw is not enough.
 The reason is that the disturbance is estimated in the inertial frame, where it still rotates.
@@ -90,14 +93,21 @@ Yaw to centre, body estimate & $0.1$ & $0.3$ & $5.9$ & $27.8$\\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\linewidth]{figures/fig3b_circle_yaw_centre_inertial.pdf}
+\includegraphics[width=0.75\linewidth]{figures/fig4_yaw_commands.pdf}
+\caption[Yaw angle and tilt commands on the circle]{Left: yaw angle with the yaw pointing to the centre (inertial estimate). Right: flight commands on the circle with constant yaw.}
+\label{fig:yaw_cmd}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/fig3b_circle_yaw_centre_inertial.pdf}
 \caption[Yaw to the centre, inertial estimate]{Yaw to the centre, disturbance estimated in the inertial frame.}
 \label{fig:circ_inertial}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\linewidth]{figures/fig3c_circle_yaw_centre_body.pdf}
+\includegraphics[width=0.7\linewidth]{figures/fig3c_circle_yaw_centre_body.pdf}
 \caption[Yaw to the centre, body estimate]{Yaw to the centre, disturbance estimated in the body frame.}
 \label{fig:circ_body}
 \end{figure}
