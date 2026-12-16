@@ -73,16 +73,17 @@ The differences between flights are as large as the effect we were looking for: 
 
 \begin{table}[H]
 \centering
-\caption{RMS position error on the circle, after the first $20\,$s.}
+\caption{RMS and maximum position error on the circle, after the first $20\,$s.}
 \label{tab:circle}
 \small
-\begin{tabular}{lcc}
+\begin{tabular}{lcccc}
 \toprule
-Case & Simulation [cm] & Flight [cm]\\
+ & \multicolumn{2}{c}{Simulation [cm]} & \multicolumn{2}{c}{Flight [cm]}\\
+Case & RMS & Max & RMS & Max\\
 \midrule
-Constant yaw, inertial estimate & $3.9$ & $4.6$\\
-Yaw to centre, inertial estimate & $3.6$ & $4.0$\\
-Yaw to centre, body estimate & $0.1$ & $5.9$\\
+Constant yaw, inertial estimate & $3.9$ & $4.2$ & $4.6$ & $12.2$\\
+Yaw to centre, inertial estimate & $3.6$ & $3.7$ & $4.0$ & $8.6$\\
+Yaw to centre, body estimate & $0.1$ & $0.3$ & $5.9$ & $27.8$\\
 \bottomrule
 \end{tabular}
 \end{table}
