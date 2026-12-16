@@ -1,16 +1,32 @@
 \subsection{Question 3.4: Circular Trajectory}
 \label{sec:q34}
-The reference now moves on a circle of radius $R=1\,$m at $\omega=0.1\,$rad/s.
-It starts where the drone is when tracking is enabled, with the centre $\mathbf{c}=\mathbf{p}_{0,xy}+[R\;\,0]^T$ placed $1\,$m ahead.
-With $\alpha(t)=\pi+\omega t$, the horizontal reference is
-\begin{equation*}
+The reference now moves on a circle with the radius $R$ and angular rate $\omega$ given in \eqref{eq:circ_param}, at a constant height of $1\,$m.
+\begin{equation}
+R=1\,\mathrm{m},
+\qquad
+\omega=0.1\,\mathrm{rad/s},
+\qquad
+\psi_d=0
+\label{eq:circ_param}
+\end{equation}
+It starts where the drone is when tracking is enabled.
+For that, the centre $\mathbf{c}$ and the angle $\alpha$ on the circle are defined by \eqref{eq:circ_centre}, which puts the centre $1\,$m ahead of the drone.
+\begin{equation}
+\mathbf{c}=\mathbf{p}_{0,xy}+\begin{bmatrix}R\\0\end{bmatrix},
+\qquad
+\alpha(t)=\pi+\omega t
+\label{eq:circ_centre}
+\end{equation}
+The horizontal reference and its derivatives are then given by \eqref{eq:circ_ref}.
+\begin{equation}
 \mathbf{p}_d=\mathbf{c}+R\begin{bmatrix}\cos\alpha\\\sin\alpha\end{bmatrix},
 \qquad
 \dot{\mathbf{p}}_d=R\omega\begin{bmatrix}-\sin\alpha\\\cos\alpha\end{bmatrix},
 \qquad
-\ddot{\mathbf{p}}_d=-R\omega^2\begin{bmatrix}\cos\alpha\\\sin\alpha\end{bmatrix},
-\end{equation*}
-with a constant height of $1\,$m and $\psi_d=0$. One full turn takes about $63\,$s.
+\ddot{\mathbf{p}}_d=-R\omega^2\begin{bmatrix}\cos\alpha\\\sin\alpha\end{bmatrix}
+\label{eq:circ_ref}
+\end{equation}
+One full turn takes about $63\,$s.
 
 \subsection{Question 3.5: Circular Tracking Results}
 \label{sec:q35}
@@ -28,18 +44,26 @@ The direction of motion keeps turning, so the disturbance (mostly drag) keeps tu
 
 \subsection{Question 3.6: Yaw Pointing to the Centre}
 \label{sec:q36}
-Now the drone always looks at the centre, $\psi_d=\operatorname{atan2}(c_y-p_{d,y},\,c_x-p_{d,x})$.
+Now the drone always looks at the centre, using the desired yaw angle in \eqref{eq:circ_yaw}.
+\begin{equation}
+\psi_d=\operatorname{atan2}(c_y-p_{d,y},\,c_x-p_{d,x})
+\label{eq:circ_yaw}
+\end{equation}
 This way it always flies sideways, so the drag is almost constant \emph{as seen by the drone}.
 
 In simulation, the rms error only drops from $3.9$ to $3.6\,$cm (Fig.~\ref{fig:circ_inertial}), so changing the yaw is not enough.
 The reason is that the disturbance is estimated in the inertial frame, where it still rotates.
 
-Our change is to estimate it in the body frame, where it is constant:
-\begin{equation*}
-\hat{\mathbf{w}}=\mathbf{R}_z(\psi)\,\hat{\mathbf{w}}^b,
-\qquad
-\dot{\hat{\mathbf{w}}}^b=\rho\,k_w\,\mathbf{R}_z^T(\psi)\big(k_p\tilde{\mathbf{p}}+k_d\tilde{\mathbf{v}}\big).
-\end{equation*}
+Our change is to estimate it in the body frame, where it is constant.
+The estimate is rotated to the inertial frame as in \eqref{eq:w_body}, and it is adapted with \eqref{eq:adapt_body}.
+\begin{equation}
+\hat{\mathbf{w}}=\mathbf{R}_z(\psi)\,\hat{\mathbf{w}}^b
+\label{eq:w_body}
+\end{equation}
+\begin{equation}
+\dot{\hat{\mathbf{w}}}^b=\rho\,k_w\,\mathbf{R}_z^T(\psi)\big(k_p\tilde{\mathbf{p}}+k_d\tilde{\mathbf{v}}\big)
+\label{eq:adapt_body}
+\end{equation}
 In simulation, the error then goes practically to zero ($0.1\,$cm, Fig.~\ref{fig:circ_body}).
 
 The flights did not show this improvement (Table~\ref{tab:circle}).
