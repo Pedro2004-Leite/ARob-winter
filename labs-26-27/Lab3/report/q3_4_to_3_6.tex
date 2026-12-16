@@ -1,0 +1,78 @@
+\subsection{Question 3.4: Circular Trajectory}
+\label{sec:q34}
+The reference now moves on a circle of radius $R=1\,$m at $\omega=0.1\,$rad/s.
+It starts where the drone is when tracking is enabled, with the centre $\mathbf{c}=\mathbf{p}_{0,xy}+[R\;\,0]^T$ placed $1\,$m ahead.
+With $\alpha(t)=\pi+\omega t$, the horizontal reference is
+\begin{equation*}
+\mathbf{p}_d=\mathbf{c}+R\begin{bmatrix}\cos\alpha\\\sin\alpha\end{bmatrix},
+\qquad
+\dot{\mathbf{p}}_d=R\omega\begin{bmatrix}-\sin\alpha\\\cos\alpha\end{bmatrix},
+\qquad
+\ddot{\mathbf{p}}_d=-R\omega^2\begin{bmatrix}\cos\alpha\\\sin\alpha\end{bmatrix},
+\end{equation*}
+with a constant height of $1\,$m and $\psi_d=0$. One full turn takes about $63\,$s.
+
+\subsection{Question 3.5: Circular Tracking Results}
+\label{sec:q35}
+The drone follows the circle well (Fig.~\ref{fig:circ_const}).
+After the first $20\,$s, the rms position error is $3.9\,$cm in simulation and $4.6\,$cm in flight.
+The error does not go to zero, even in simulation.
+The direction of motion keeps turning, so the disturbance (mostly drag) keeps turning too, and the estimate is always a bit late.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig3a_circle_const_yaw.pdf}
+\caption[Circle with constant yaw]{Circle with constant yaw: path and position error.}
+\label{fig:circ_const}
+\end{figure}
+
+\subsection{Question 3.6: Yaw Pointing to the Centre}
+\label{sec:q36}
+Now the drone always looks at the centre, $\psi_d=\operatorname{atan2}(c_y-p_{d,y},\,c_x-p_{d,x})$.
+This way it always flies sideways, so the drag is almost constant \emph{as seen by the drone}.
+
+In simulation, the rms error only drops from $3.9$ to $3.6\,$cm (Fig.~\ref{fig:circ_inertial}), so changing the yaw is not enough.
+The reason is that the disturbance is estimated in the inertial frame, where it still rotates.
+
+Our change is to estimate it in the body frame, where it is constant:
+\begin{equation*}
+\hat{\mathbf{w}}=\mathbf{R}_z(\psi)\,\hat{\mathbf{w}}^b,
+\qquad
+\dot{\hat{\mathbf{w}}}^b=\rho\,k_w\,\mathbf{R}_z^T(\psi)\big(k_p\tilde{\mathbf{p}}+k_d\tilde{\mathbf{v}}\big).
+\end{equation*}
+In simulation, the error then goes practically to zero ($0.1\,$cm, Fig.~\ref{fig:circ_body}).
+
+The flights did not show this improvement (Table~\ref{tab:circle}).
+The body frame flight had a larger error, including one short peak of $28\,$cm at about $58\,$s.
+We only flew it once, so we cannot say which estimator is better in practice.
+The differences between flights are as large as the effect we were looking for: a second flight with the inertial estimator gave $5.6\,$cm.
+
+\begin{table}[H]
+\centering
+\caption{RMS position error on the circle, after the first $20\,$s.}
+\label{tab:circle}
+\small
+\begin{tabular}{lcc}
+\toprule
+Case & Simulation [cm] & Flight [cm]\\
+\midrule
+Constant yaw, inertial estimate & $3.9$ & $4.6$\\
+Yaw to centre, inertial estimate & $3.6$ & $4.0$\\
+Yaw to centre, body estimate & $0.1$ & $5.9$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig3b_circle_yaw_centre_inertial.pdf}
+\caption[Yaw to the centre, inertial estimate]{Yaw to the centre, disturbance estimated in the inertial frame.}
+\label{fig:circ_inertial}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig3c_circle_yaw_centre_body.pdf}
+\caption[Yaw to the centre, body estimate]{Yaw to the centre, disturbance estimated in the body frame.}
+\label{fig:circ_body}
+\end{figure}

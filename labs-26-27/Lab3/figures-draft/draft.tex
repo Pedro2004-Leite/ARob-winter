@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,float}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\begin{document}
+
+{\Large\bfseries Lab 3 - figures}
+
+Flown weights: $Q=\mathrm{diag}(0.25,0.25,1,1)$, $\rho=1$, $k_w=0.5$, $k_z=0.5$, yaw PI $k_p=1$, $k_i=0.33$.
+Blue: flight. Orange: simulation. Yellow: reference.
+
+\begin{table}[H]\centering
+\caption{RMS position error after 20 s (cm), from the flight logs.}
+\label{tab:rmse}
+\input{rmse_table.tex}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{figs/fig2_line_estimator.pdf}
+\caption{Straight line at 0.1 m/s: $x$ against time with zoom (top) and along-track error (bottom). Flight RMS 3.3 cm after 20 s.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figs/fig3a_circle_const_yaw.pdf}
+\caption{Circle with constant yaw: path and position error. Flight RMS 4.2 cm (4.6 cm after 20 s).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figs/fig3b_circle_yaw_centre_inertial.pdf}
+\caption{Circle with yaw to the centre, inertial-frame estimator. Flight RMS 4.2 cm (4.0 cm after 20 s).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figs/fig3c_circle_yaw_centre_body.pdf}
+\caption{Circle with yaw to the centre, body-frame estimator. Flight RMS 5.5 cm (5.9 cm after 20 s).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{figs/fig6_los.pdf}
+\caption{Line of sight towards a path 1 m to the side: look-ahead distance (top) and speed (bottom).}
+\end{figure}
+
+\end{document}
